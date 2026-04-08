@@ -3,25 +3,6 @@ import Link from "next/link";
 export default function Home() {
   return (
     <div className="min-h-screen bg-white">
-      {/* Navigation Bar */}
-      <nav className="flex items-center justify-between px-8 py-4 shadow-sm">
-        <h1 className="text-2xl font-bold text-orange-500">Foodly</h1>
-        <div className="space-x-6">
-          <Link
-            href="/login"
-            className="text-gray-600 hover:text-orange-500 font-medium"
-          >
-            Login
-          </Link>
-          <Link
-            href="/register"
-            className="bg-orange-500 text-white px-5 py-2 rounded-full hover:bg-orange-600 transition-all"
-          >
-            Sign Up
-          </Link>
-        </div>
-      </nav>
-
       {/* Hero Section */}
       <main className="flex flex-col items-center justify-center text-center mt-20 px-4">
         <h2 className="text-5xl font-extrabold text-gray-900 mb-6">
@@ -67,11 +48,6 @@ export default function Home() {
           </div>
         </div>
       </main>
-
-      {/* Footer */}
-      <footer className="mt-20 py-10 border-t text-center text-gray-400 text-sm">
-        © 2026 Foodly - Made with ❤️ for Food Lovers
-      </footer>
     </div>
   );
 }
