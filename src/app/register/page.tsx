@@ -10,11 +10,33 @@ const RegisterPage = () => {
     password: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Registering with:", formData);
-    // এখানে আপনার API কল বা রেজিস্ট্রেশন লজিক আসবে
-    alert("Registration attempted! Check console.");
+
+    try {
+      const response = await fetch("http://localhost:5000/users/register", {
+        // URL টি খেয়াল করুন
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const result = await response.json();
+
+      if (response.ok) {
+        alert("Registration Successful!");
+        console.log("Success:", result);
+      } else {
+        // এটি আপনার গ্লোবাল এরর হ্যান্ডলার থেকে আসা মেসেজ দেখাবে
+        alert(result.message || "Registration failed!");
+        console.log("Error logic:", result);
+      }
+    } catch (error) {
+      console.error("Connection Error:", error);
+      alert("সার্ভার কানেক্ট হচ্ছে না। পোর্টে সমস্যা থাকতে পারে।");
+    }
   };
 
   return (
